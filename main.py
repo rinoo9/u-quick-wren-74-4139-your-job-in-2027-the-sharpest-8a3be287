@@ -21,6 +21,12 @@ def main():
         f.write(LINE)
     print("wrote %d characters to %s" % (len(LINE), path))
 
+    # Read back and verify: the entry must be present, non-empty, exact.
+    with open(path, "r", encoding="utf-8") as f:
+        written = f.read()
+    assert written == LINE, "entry.txt does not match the entry line"
+    print("verified %d characters in %s" % (len(written), path))
+
 
 if __name__ == "__main__":
     main()
