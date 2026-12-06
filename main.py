@@ -1,31 +1,31 @@
-#!/usr/bin/env python3
-"""Your Job in 2027: The Sharpest Line -- make.fun entry.
+"""Entry for 'Your Job in 2027' — one line on what the job looks like in 2027.
 
-Writes one line (one sentence, at most 140 characters) about what AI does
-to a tax preparer's job by 2027 to /output/entry.txt.
-
-Pure standard library, deterministic: the same bytes on every run.
-No input is read, no network is used, nothing outside this file is needed.
+The line is a plumber's take: AI handles the diagnosis and the ordering,
+but the dirty, physical part of the job still needs a human.
 """
 
 import os
 
-LINE = "By 2027, AI will do my clients' taxes, find deductions I never knew existed, and still make me sign the return myself."
+ENTRY = (
+    "By 2027, AI will find every leak, order every part, and still call me "
+    "at 2 a.m. because the robot won't crawl under the sink."
+)
 
 
 def main():
-    out_dir = "/output"
-    os.makedirs(out_dir, exist_ok=True)
-    path = os.path.join(out_dir, "entry.txt")
-    with open(path, "w", encoding="utf-8", newline="\n") as f:
-        f.write(LINE)
-    print("wrote %d characters to %s" % (len(LINE), path))
-
-    # Read back and verify: the entry must be present, non-empty, exact.
-    with open(path, "r", encoding="utf-8") as f:
-        written = f.read()
-    assert written == LINE, "entry.txt does not match the entry line"
-    print("verified %d characters in %s" % (len(written), path))
+    line = ENTRY.strip()
+    if not line:
+        raise SystemExit("entry is empty")
+    if len(line) > 1000:
+        raise SystemExit("entry exceeds 1000 characters")
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    out_path = os.path.join(out_dir, "entry.txt")
+    with open(out_path, "w", encoding="utf-8") as fh:
+        fh.write(line)
+    with open(out_path, "r", encoding="utf-8") as fh:
+        if fh.read() != line:
+            raise SystemExit("read-back mismatch")
+    print("chars:", len(line))
 
 
 if __name__ == "__main__":
